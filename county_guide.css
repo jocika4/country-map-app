@@ -1,0 +1,166 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #0a0a0a;
+    color: #fff;
+}
+
+/* MAPA */
+.container {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+
+}
+
+.container svg {
+    width: 100%;
+    height: 100vh;
+    fill: rgb(200, 200, 200);
+    transition: fill 0.2s;
+}
+
+.container svg path:hover {
+    fill: rgb(222, 0, 46);
+    cursor: pointer;
+}
+
+.highlight {
+    fill: rgb(222, 0, 46) !important;
+}
+
+/* DATA PANEL */
+.data_container {
+    width: 100%;
+    height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 0;
+}
+
+.show_data {
+    width: 60%;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    border-radius: 20px;
+    padding: 20px;
+    display: grid;
+    grid-template-rows: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.pbox {
+    display: flex;
+    justify-content: space-between;
+}
+
+.box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 200px;
+    height: 120px;
+    background: rgb(226, 223, 223);
+    border-radius: 10px;
+    color: black;
+    text-decoration: none;
+}
+
+.flag-box img,
+.coat-box img {
+    width: 80px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.close_btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 35px;
+    color: rgb(222, 0, 46);
+    cursor: pointer;
+}
+
+/* SEARCH */
+.search_container {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    width: 260px;
+    z-index: 1000;
+}
+
+#search_input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+}
+
+#search_results {
+    width: 100%;
+    background: white;
+    border-radius: 8px;
+    margin-top: 5px;
+    max-height: 250px;
+    overflow-y: auto;
+    display: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    color: black;
+}
+
+.search_item {
+    padding: 10px;
+    cursor: pointer;
+}
+
+.search_item:hover {
+    background: #f0f0f0;
+}
+
+/* SELECTED COUNTRIES PANEL */
+.selected_container {
+    position: fixed;
+    bottom: 80px;
+    left: 20px;
+    background: #ccc;
+    color: #000;
+    padding: 10px 15px;
+    border-radius: 10px;
+    max-width: 260px;
+    font-size: 14px;
+}
+
+.selected_container h4 {
+    margin-bottom: 5px;
+}
+
+.selected_container ul {
+    list-style: none;
+    padding-left: 10px;
+    margin-bottom: 5px;
+}
+
+.selected_container li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3px;
+}
+
+.selected_container li span.remove-btn {
+    cursor: pointer;
+    color: red;
+    margin-left: 5px;
+}
